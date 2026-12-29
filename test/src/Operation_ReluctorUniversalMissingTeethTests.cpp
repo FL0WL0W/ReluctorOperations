@@ -12,31 +12,24 @@ namespace UnitTests
 	class Operation_ReluctorUniversalMissingTeethTests : public Test
 	{
 		protected:
-		Instance<Operation_ReluctorUniversalMissingTeeth> *_60_2operation;
-		Operation_ReluctorUniversalMissingTeeth::Config *_60_2config;
-		Record<bool> *_60_2record;
-		Instance<Operation_ReluctorUniversalMissingTeeth> *_36_1operation;
-		Operation_ReluctorUniversalMissingTeeth::Config *_36_1config;
-		Record<bool> *_36_1record;
-		Instance<Operation_ReluctorUniversalMissingTeeth> *_8_1operation;
-		Operation_ReluctorUniversalMissingTeeth::Config *_8_1config;
-		Record<bool> *_8_1record;
-		Instance<Operation_ReluctorUniversalMissingTeeth> *_6_0operation;
-		Operation_ReluctorUniversalMissingTeeth::Config *_6_0config;
-		Record<bool> *_6_0record;
+		struct Wheel
+		{
+			const Operation_ReluctorUniversalMissingTeeth::Config Config;
+			Instance<Operation_ReluctorUniversalMissingTeeth> Operation{&Config};
+			RecordBuffer<bool> Buffer;
+
+			Wheel(uint8_t teeth, uint8_t missing, float width, frameindex_t length)
+				: Config{1, width, teeth, missing, 0}, Buffer(length, 5000) {}
+		};
+
+		Wheel wheel60{60, 2, 3, 300};
+		Wheel wheel36{36, 1, 0, 200};
+		Wheel wheel6{6, 0, 0, 30};
+		Wheel wheel8{8, 1, 0, 30};
 
 		Operation_ReluctorUniversalMissingTeethTests()
 		{
-			_60_2config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
-			_60_2config->FirstToothPosition = 1;
-			_60_2config->ToothWidth = 3;
-			_60_2config->NumberOfTeeth = 60;
-			_60_2config->NumberOfTeethMissing = 2;
-			_60_2operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_60_2config);
-
-			_60_2record = new Record<bool>();
-			_60_2record->TicksPerSecond = 5000;
-			_60_2record->Initialize(300);
+			auto *_60_2record = &wheel60.Buffer;
 			_60_2record->Frames[185].State = true;
 			_60_2record->Frames[185].Valid = true;
 			_60_2record->Frames[185].Tick = -11800;
@@ -639,16 +632,7 @@ namespace UnitTests
 			_60_2record->Frames[84].Tick = 8900;
 			_60_2record->Last = 84;
 
-			_36_1config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
-			_36_1config->FirstToothPosition = 1;
-			_36_1config->ToothWidth = 0;
-			_36_1config->NumberOfTeeth = 36;
-			_36_1config->NumberOfTeethMissing = 1;
-			_36_1operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_36_1config);
-
-			_36_1record = new Record<bool>();
-			_36_1record->TicksPerSecond = 5000;
-			_36_1record->Initialize(200);
+			auto *_36_1record = &wheel36.Buffer;
 			_36_1record->Frames[0].State = true;
 			_36_1record->Frames[0].Valid = true;
 			_36_1record->Frames[0].Tick = -200;
@@ -981,16 +965,7 @@ namespace UnitTests
 			_36_1record->Frames[109].Tick = 11100;
 			_36_1record->Last = 84;
 
-			_6_0config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
-			_6_0config->FirstToothPosition = 1;
-			_6_0config->ToothWidth = 0;
-			_6_0config->NumberOfTeeth = 6;
-			_6_0config->NumberOfTeethMissing = 0;
-			_6_0operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_6_0config);
-
-			_6_0record = new Record<bool>();
-			_6_0record->TicksPerSecond = 5000;
-			_6_0record->Initialize(30);
+			auto *_6_0record = &wheel6.Buffer;
 			_6_0record->Frames[0].State = true;
 			_6_0record->Frames[0].Valid = true;
 			_6_0record->Frames[0].Tick = -200;
@@ -1083,16 +1058,7 @@ namespace UnitTests
 			_6_0record->Frames[29].Tick = 2700;
 			_6_0record->Last = 29;
 
-			_8_1config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
-			_8_1config->FirstToothPosition = 1;
-			_8_1config->ToothWidth = 0;
-			_8_1config->NumberOfTeeth = 8;
-			_8_1config->NumberOfTeethMissing = 1;
-			_8_1operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_6_0config);
-
-			_8_1record = new Record<bool>();
-			_8_1record->TicksPerSecond = 5000;
-			_8_1record->Initialize(30);
+			auto *_8_1record = &wheel8.Buffer;
 			_8_1record->Frames[0].State = true;
 			_8_1record->Frames[0].Valid = true;
 			_8_1record->Frames[0].Tick = -200;
@@ -1189,6 +1155,13 @@ namespace UnitTests
 
 	TEST_F(Operation_ReluctorUniversalMissingTeethTests, DegreeIsCorrectForCorrectTick)
 	{
+		auto *_60_2record = &wheel60.Buffer;
+		auto *_60_2operation = &wheel60.Operation;
+		auto *_36_1record = &wheel36.Buffer;
+		auto *_36_1operation = &wheel36.Operation;
+		auto *_6_0record = &wheel6.Buffer;
+		auto *_6_0operation = &wheel6.Operation;
+
 		//not enough pulses to sync
 		ASSERT_EQ(false, _60_2operation->Execute(_60_2record, 0).Synced);
 		ASSERT_EQ(false, _60_2operation->Execute(_60_2record, 10).Synced);

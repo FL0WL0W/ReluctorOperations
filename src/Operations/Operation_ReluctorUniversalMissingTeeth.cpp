@@ -10,6 +10,13 @@ namespace ReluctorOperations
 
 	ReluctorResult Operation_ReluctorUniversalMissingTeeth::Execute(Record<bool> *record, tick_t tick)
 	{
+		const auto &config = Configuration();
+		const position_t firstToothPosition = config.FirstToothPosition;
+		const position_t toothWidth = config.ToothWidth;
+		const uint8_t numberOfTeeth = config.NumberOfTeeth;
+		const uint8_t numberOfTeethMissing = config.NumberOfTeethMissing;
+		const frameindex_t edgesPerRevolution = (numberOfTeeth - numberOfTeethMissing) * 2;
+
 		ReluctorResult ret;
 		ret.CalculatedTick = tick;
 		ret.Synced = false;
@@ -47,7 +54,7 @@ namespace ReluctorOperations
 		frameindex_t firstToothEdgeFramesAgo = 0;
 		if(record->Frames[last].State)
 		{
-			if(Configuration().ToothWidth > 0)
+			if(toothWidth > 0)
 			{
 				firstToothEdgeFramesAgo++;
 			}
@@ -57,7 +64,7 @@ namespace ReluctorOperations
 			}
 		}
 
-		if(Configuration().NumberOfTeethMissing > 0)
+		if(numberOfTeethMissing > 0)
 		{
 			//find missing tooth
 			while(true)
@@ -74,26 +81,26 @@ namespace ReluctorOperations
 					return ret;
 
 				//if first pulse is greater than half the amount of missing teeth, then it is the first pulse
-				if(firstToothPulse * 2 > previousPulse * (Configuration().NumberOfTeethMissing + 2))
+				if(firstToothPulse * 2 > previousPulse * (numberOfTeethMissing + 2))
 					break;
 
 				firstToothEdgeFramesAgo+=2;
 			}
 
 			//throw out the teeth around the missing tooth as they are influenced by the missing tooth
-			const bool numberOfTeethGreaterThan10 = (Configuration().NumberOfTeeth - Configuration().NumberOfTeethMissing) > 6;
-			if(firstToothEdgeFramesAgo < (numberOfTeethGreaterThan10? 4 : 2))
+			const frameindex_t skipEdges = numberOfTeeth - numberOfTeethMissing > 6 ? 4 : 2;
+			if(firstToothEdgeFramesAgo < skipEdges)
 			{
-				last = Record<bool>::Subtract(last, firstToothEdgeFramesAgo + (numberOfTeethGreaterThan10? 4 : 2), record->Length);
-				firstToothEdgeFramesAgo = (Configuration().NumberOfTeeth - Configuration().NumberOfTeethMissing) * 2 - (numberOfTeethGreaterThan10? 4 : 2);
+				last = Record<bool>::Subtract(last, firstToothEdgeFramesAgo + skipEdges, record->Length);
+				firstToothEdgeFramesAgo = edgesPerRevolution - skipEdges;
 			}
 			else
 			{
-				const frameindex_t endingTooth = (Configuration().NumberOfTeeth - Configuration().NumberOfTeethMissing) * 2 - 3;
+				const frameindex_t endingTooth = edgesPerRevolution - 3;
 				if(firstToothEdgeFramesAgo > endingTooth)
 				{
-					frameindex_t teethOver = (firstToothEdgeFramesAgo - endingTooth) + (numberOfTeethGreaterThan10? 4 : 2);
-					if(!(Configuration().ToothWidth > 0) && teethOver % 2 == 1)
+					frameindex_t teethOver = (firstToothEdgeFramesAgo - endingTooth) + skipEdges;
+					if(!(toothWidth > 0) && teethOver % 2 == 1)
 						teethOver--;
 					last = Record<bool>::Subtract(last, teethOver, record->Length);
 					firstToothEdgeFramesAgo -= teethOver;
@@ -105,8 +112,8 @@ namespace ReluctorOperations
 			frameindex_t framesSinceLastFirstTooth;
 
 			//increment last first tooth until close to last
-			while((framesSinceLastFirstTooth = Record<bool>::Subtract(last, _lastFirstTooth, record->Length)) > (Configuration().NumberOfTeeth * 2 + 1))
-				_lastFirstTooth = Record<bool>::Add(_lastFirstTooth, Configuration().NumberOfTeeth * 2, record->Length);
+			while((framesSinceLastFirstTooth = Record<bool>::Subtract(last, _lastFirstTooth, record->Length)) > (edgesPerRevolution + 1))
+				_lastFirstTooth = Record<bool>::Add(_lastFirstTooth, edgesPerRevolution, record->Length);
 
 			//increment last first tooth until a valid falling edge
 			while((framesSinceLastFirstTooth = Record<bool>::Subtract(last, _lastFirstTooth, record->Length)) > 0)
@@ -125,13 +132,13 @@ namespace ReluctorOperations
 		}
 
 		//require 1 full revolution for Postion Dot calculation
-		const frameindex_t lastMinus1Revolution = Record<bool>::Subtract(last, (Configuration().NumberOfTeeth - Configuration().NumberOfTeethMissing) * 2, record->Length);
+		const frameindex_t lastMinus1Revolution = Record<bool>::Subtract(last, edgesPerRevolution, record->Length);
 		if(!record->Frames[lastMinus1Revolution].Valid || ITimerService::TickLessThanTick(record->Frames[last].Tick, record->Frames[lastMinus1Revolution].Tick))
 			return ret;
 
-		const position_t degreesPerPeriod = static_cast<position_t>(360) / Configuration().NumberOfTeeth;
+		const position_t degreesPerPeriod = static_cast<position_t>(360) / numberOfTeeth;
 		//								number of periods			degreesPerPeriod					add tooth width if on odd tooth						add first tooth position
-		const position_t basePosition = ((firstToothEdgeFramesAgo / 2) * degreesPerPeriod) + ((firstToothEdgeFramesAgo % 2 == 1)? Configuration().ToothWidth : 0) + Configuration().FirstToothPosition;
+		const position_t basePosition = ((firstToothEdgeFramesAgo / 2) * degreesPerPeriod) + ((firstToothEdgeFramesAgo % 2 == 1)? toothWidth : 0) + firstToothPosition;
 
 		//average position dot over the last revolution
 		ret.PositionDot = static_cast<position_t>(360) / (record->Frames[last].Tick - record->Frames[lastMinus1Revolution].Tick);
