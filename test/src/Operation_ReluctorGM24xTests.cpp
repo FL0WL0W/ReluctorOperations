@@ -12,11 +12,11 @@ namespace UnitTests
 	class Operation_ReluctorGM24xTests : public Test
 	{
 		protected:
-		AbstractOperation *_operation;
+		Operation_ReluctorGM24x *_operation;
 		Record<bool> *_record;
 
-		Operation_ReluctorGM24xTests() 
-		{			
+		Operation_ReluctorGM24xTests()
+		{
 			_operation = new Operation_ReluctorGM24x();
 
 			_record = new Record<bool>();
@@ -206,117 +206,117 @@ namespace UnitTests
 	TEST_F(Operation_ReluctorGM24xTests, DegreeIsCorrectForCorrectTick)
 	{
 		//not enough pulses to sync
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 0).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 10).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 100).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 1000).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 1000).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 5900).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 0).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 10).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 100).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 1000).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 1000).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 5900).Synced);
 		// Five complete pulses are required before synchronization.
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 6000).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 6100).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 6150).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 6300).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 6400).Synced);
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 7499).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 6000).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 6100).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 6150).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 6300).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 6400).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 7499).Synced);
 		//synced
-		ASSERT_EQ(true, _operation->Execute<ReluctorResult>(_record, 7500).Synced);
-		ASSERT_EQ(75, _operation->Execute<ReluctorResult>(_record, 7500).Position);
-		ASSERT_EQ(76, _operation->Execute<ReluctorResult>(_record, 7600).Position);
-		ASSERT_EQ(78, _operation->Execute<ReluctorResult>(_record, 7800).Position);
-		ASSERT_EQ(79, _operation->Execute<ReluctorResult>(_record, 7900).Position);
-		ASSERT_EQ(90, _operation->Execute<ReluctorResult>(_record, 9000).Position);
-		ASSERT_EQ(91, _operation->Execute<ReluctorResult>(_record, 9100).Position);
-		ASSERT_EQ(102, _operation->Execute<ReluctorResult>(_record, 10200).Position);
-		ASSERT_EQ(103, _operation->Execute<ReluctorResult>(_record, 10300).Position);
-		ASSERT_EQ(105, _operation->Execute<ReluctorResult>(_record, 10500).Position);
-		ASSERT_EQ(106, _operation->Execute<ReluctorResult>(_record, 10600).Position);
-		ASSERT_EQ(108, _operation->Execute<ReluctorResult>(_record, 10800).Position);
-		ASSERT_EQ(109, _operation->Execute<ReluctorResult>(_record, 10900).Position);
-		ASSERT_EQ(120, _operation->Execute<ReluctorResult>(_record, 12000).Position);
-		ASSERT_EQ(121, _operation->Execute<ReluctorResult>(_record, 12100).Position);
-		ASSERT_EQ(123, _operation->Execute<ReluctorResult>(_record, 12300).Position);
-		ASSERT_EQ(124, _operation->Execute<ReluctorResult>(_record, 12400).Position);
-		ASSERT_EQ(135, _operation->Execute<ReluctorResult>(_record, 13500).Position);
-		ASSERT_EQ(136, _operation->Execute<ReluctorResult>(_record, 13600).Position);
-		ASSERT_EQ(138, _operation->Execute<ReluctorResult>(_record, 13800).Position);
-		ASSERT_EQ(139, _operation->Execute<ReluctorResult>(_record, 13900).Position);
-		ASSERT_EQ(150, _operation->Execute<ReluctorResult>(_record, 15000).Position);
-		ASSERT_EQ(151, _operation->Execute<ReluctorResult>(_record, 15100).Position);
-		ASSERT_EQ(162, _operation->Execute<ReluctorResult>(_record, 16200).Position);
-		ASSERT_EQ(163, _operation->Execute<ReluctorResult>(_record, 16300).Position);
-		ASSERT_EQ(165, _operation->Execute<ReluctorResult>(_record, 16500).Position);
-		ASSERT_EQ(166, _operation->Execute<ReluctorResult>(_record, 16600).Position);
-		ASSERT_EQ(177, _operation->Execute<ReluctorResult>(_record, 17700).Position);
-		ASSERT_EQ(178, _operation->Execute<ReluctorResult>(_record, 17800).Position);
-		ASSERT_EQ(180, _operation->Execute<ReluctorResult>(_record, 18000).Position);
-		ASSERT_EQ(181, _operation->Execute<ReluctorResult>(_record, 18100).Position);
-		ASSERT_EQ(183, _operation->Execute<ReluctorResult>(_record, 18300).Position);
-		ASSERT_EQ(184, _operation->Execute<ReluctorResult>(_record, 18400).Position);
-		ASSERT_EQ(195, _operation->Execute<ReluctorResult>(_record, 19500).Position);
-		ASSERT_EQ(196, _operation->Execute<ReluctorResult>(_record, 19600).Position);
-		ASSERT_EQ(198, _operation->Execute<ReluctorResult>(_record, 19800).Position);
-		ASSERT_EQ(199, _operation->Execute<ReluctorResult>(_record, 19900).Position);
-		ASSERT_EQ(210, _operation->Execute<ReluctorResult>(_record, 21000).Position);
-		ASSERT_EQ(211, _operation->Execute<ReluctorResult>(_record, 21100).Position);
-		ASSERT_EQ(222, _operation->Execute<ReluctorResult>(_record, 22200).Position);
-		ASSERT_EQ(223, _operation->Execute<ReluctorResult>(_record, 22300).Position);
-		ASSERT_EQ(225, _operation->Execute<ReluctorResult>(_record, 22500).Position);
-		ASSERT_EQ(226, _operation->Execute<ReluctorResult>(_record, 22600).Position);
-		ASSERT_EQ(237, _operation->Execute<ReluctorResult>(_record, 23700).Position);
-		ASSERT_EQ(238, _operation->Execute<ReluctorResult>(_record, 23800).Position);
-		ASSERT_EQ(240, _operation->Execute<ReluctorResult>(_record, 24000).Position);
-		ASSERT_EQ(241, _operation->Execute<ReluctorResult>(_record, 24100).Position);
-		ASSERT_EQ(252, _operation->Execute<ReluctorResult>(_record, 25200).Position);
-		ASSERT_EQ(253, _operation->Execute<ReluctorResult>(_record, 25300).Position);
-		ASSERT_EQ(255, _operation->Execute<ReluctorResult>(_record, 25500).Position);
-		ASSERT_EQ(256, _operation->Execute<ReluctorResult>(_record, 25600).Position);
-		ASSERT_EQ(258, _operation->Execute<ReluctorResult>(_record, 25800).Position);
-		ASSERT_EQ(259, _operation->Execute<ReluctorResult>(_record, 25900).Position);
-		ASSERT_EQ(270, _operation->Execute<ReluctorResult>(_record, 27000).Position);
-		ASSERT_EQ(271, _operation->Execute<ReluctorResult>(_record, 27100).Position);
-		ASSERT_EQ(282, _operation->Execute<ReluctorResult>(_record, 28200).Position);
-		ASSERT_EQ(283, _operation->Execute<ReluctorResult>(_record, 28300).Position);
-		ASSERT_EQ(285, _operation->Execute<ReluctorResult>(_record, 28500).Position);
-		ASSERT_EQ(286, _operation->Execute<ReluctorResult>(_record, 28600).Position);
-		ASSERT_EQ(288, _operation->Execute<ReluctorResult>(_record, 28800).Position);
-		ASSERT_EQ(289, _operation->Execute<ReluctorResult>(_record, 28900).Position);
-		ASSERT_EQ(301, _operation->Execute<ReluctorResult>(_record, 30100).Position);
-		ASSERT_EQ(312, _operation->Execute<ReluctorResult>(_record, 31200).Position);
-		ASSERT_EQ(313, _operation->Execute<ReluctorResult>(_record, 31300).Position);
-		ASSERT_EQ(315, _operation->Execute<ReluctorResult>(_record, 31500).Position);
-		ASSERT_EQ(316, _operation->Execute<ReluctorResult>(_record, 31600).Position);
-		ASSERT_EQ(327, _operation->Execute<ReluctorResult>(_record, 32700).Position);
-		ASSERT_EQ(328, _operation->Execute<ReluctorResult>(_record, 32800).Position);
-		ASSERT_EQ(330, _operation->Execute<ReluctorResult>(_record, 33000).Position);
-		ASSERT_EQ(331, _operation->Execute<ReluctorResult>(_record, 33100).Position);
-		ASSERT_EQ(342, _operation->Execute<ReluctorResult>(_record, 34200).Position);
-		ASSERT_EQ(343, _operation->Execute<ReluctorResult>(_record, 34300).Position);
-		ASSERT_EQ(345, _operation->Execute<ReluctorResult>(_record, 34500).Position);
-		ASSERT_EQ(346, _operation->Execute<ReluctorResult>(_record, 34600).Position);
-		ASSERT_EQ(352, _operation->Execute<ReluctorResult>(_record, 35200).Position);
-		ASSERT_EQ(353, _operation->Execute<ReluctorResult>(_record, 35300).Position);
-		ASSERT_EQ(0, _operation->Execute<ReluctorResult>(_record, 36000).Position);
-		ASSERT_EQ(1, _operation->Execute<ReluctorResult>(_record, 36100).Position);
-		ASSERT_EQ(12, _operation->Execute<ReluctorResult>(_record, 37200).Position);
-		ASSERT_EQ(13, _operation->Execute<ReluctorResult>(_record, 37300).Position);
-		ASSERT_EQ(15, _operation->Execute<ReluctorResult>(_record, 37500).Position);
-		ASSERT_EQ(16, _operation->Execute<ReluctorResult>(_record, 37600).Position);
-		ASSERT_EQ(18, _operation->Execute<ReluctorResult>(_record, 37800).Position);
-		ASSERT_EQ(19, _operation->Execute<ReluctorResult>(_record, 37900).Position);
-		ASSERT_EQ(30, _operation->Execute<ReluctorResult>(_record, 39000).Position);
-		ASSERT_EQ(31, _operation->Execute<ReluctorResult>(_record, 39100).Position);
-		ASSERT_EQ(33, _operation->Execute<ReluctorResult>(_record, 39300).Position);
-		ASSERT_EQ(34, _operation->Execute<ReluctorResult>(_record, 39400).Position);
-		ASSERT_EQ(45, _operation->Execute<ReluctorResult>(_record, 40500).Position);
-		ASSERT_EQ(46, _operation->Execute<ReluctorResult>(_record, 40600).Position);
-		ASSERT_EQ(48, _operation->Execute<ReluctorResult>(_record, 40800).Position);
-		ASSERT_EQ(49, _operation->Execute<ReluctorResult>(_record, 40900).Position);
-		ASSERT_EQ(59, _operation->Execute<ReluctorResult>(_record, 41900).Position);
-		ASSERT_EQ(60, _operation->Execute<ReluctorResult>(_record, 42000).Position);
+		ASSERT_EQ(true, _operation->Execute(_record, 7500).Synced);
+		ASSERT_EQ(75, _operation->Execute(_record, 7500).Position);
+		ASSERT_EQ(76, _operation->Execute(_record, 7600).Position);
+		ASSERT_EQ(78, _operation->Execute(_record, 7800).Position);
+		ASSERT_EQ(79, _operation->Execute(_record, 7900).Position);
+		ASSERT_EQ(90, _operation->Execute(_record, 9000).Position);
+		ASSERT_EQ(91, _operation->Execute(_record, 9100).Position);
+		ASSERT_EQ(102, _operation->Execute(_record, 10200).Position);
+		ASSERT_EQ(103, _operation->Execute(_record, 10300).Position);
+		ASSERT_EQ(105, _operation->Execute(_record, 10500).Position);
+		ASSERT_EQ(106, _operation->Execute(_record, 10600).Position);
+		ASSERT_EQ(108, _operation->Execute(_record, 10800).Position);
+		ASSERT_EQ(109, _operation->Execute(_record, 10900).Position);
+		ASSERT_EQ(120, _operation->Execute(_record, 12000).Position);
+		ASSERT_EQ(121, _operation->Execute(_record, 12100).Position);
+		ASSERT_EQ(123, _operation->Execute(_record, 12300).Position);
+		ASSERT_EQ(124, _operation->Execute(_record, 12400).Position);
+		ASSERT_EQ(135, _operation->Execute(_record, 13500).Position);
+		ASSERT_EQ(136, _operation->Execute(_record, 13600).Position);
+		ASSERT_EQ(138, _operation->Execute(_record, 13800).Position);
+		ASSERT_EQ(139, _operation->Execute(_record, 13900).Position);
+		ASSERT_EQ(150, _operation->Execute(_record, 15000).Position);
+		ASSERT_EQ(151, _operation->Execute(_record, 15100).Position);
+		ASSERT_EQ(162, _operation->Execute(_record, 16200).Position);
+		ASSERT_EQ(163, _operation->Execute(_record, 16300).Position);
+		ASSERT_EQ(165, _operation->Execute(_record, 16500).Position);
+		ASSERT_EQ(166, _operation->Execute(_record, 16600).Position);
+		ASSERT_EQ(177, _operation->Execute(_record, 17700).Position);
+		ASSERT_EQ(178, _operation->Execute(_record, 17800).Position);
+		ASSERT_EQ(180, _operation->Execute(_record, 18000).Position);
+		ASSERT_EQ(181, _operation->Execute(_record, 18100).Position);
+		ASSERT_EQ(183, _operation->Execute(_record, 18300).Position);
+		ASSERT_EQ(184, _operation->Execute(_record, 18400).Position);
+		ASSERT_EQ(195, _operation->Execute(_record, 19500).Position);
+		ASSERT_EQ(196, _operation->Execute(_record, 19600).Position);
+		ASSERT_EQ(198, _operation->Execute(_record, 19800).Position);
+		ASSERT_EQ(199, _operation->Execute(_record, 19900).Position);
+		ASSERT_EQ(210, _operation->Execute(_record, 21000).Position);
+		ASSERT_EQ(211, _operation->Execute(_record, 21100).Position);
+		ASSERT_EQ(222, _operation->Execute(_record, 22200).Position);
+		ASSERT_EQ(223, _operation->Execute(_record, 22300).Position);
+		ASSERT_EQ(225, _operation->Execute(_record, 22500).Position);
+		ASSERT_EQ(226, _operation->Execute(_record, 22600).Position);
+		ASSERT_EQ(237, _operation->Execute(_record, 23700).Position);
+		ASSERT_EQ(238, _operation->Execute(_record, 23800).Position);
+		ASSERT_EQ(240, _operation->Execute(_record, 24000).Position);
+		ASSERT_EQ(241, _operation->Execute(_record, 24100).Position);
+		ASSERT_EQ(252, _operation->Execute(_record, 25200).Position);
+		ASSERT_EQ(253, _operation->Execute(_record, 25300).Position);
+		ASSERT_EQ(255, _operation->Execute(_record, 25500).Position);
+		ASSERT_EQ(256, _operation->Execute(_record, 25600).Position);
+		ASSERT_EQ(258, _operation->Execute(_record, 25800).Position);
+		ASSERT_EQ(259, _operation->Execute(_record, 25900).Position);
+		ASSERT_EQ(270, _operation->Execute(_record, 27000).Position);
+		ASSERT_EQ(271, _operation->Execute(_record, 27100).Position);
+		ASSERT_EQ(282, _operation->Execute(_record, 28200).Position);
+		ASSERT_EQ(283, _operation->Execute(_record, 28300).Position);
+		ASSERT_EQ(285, _operation->Execute(_record, 28500).Position);
+		ASSERT_EQ(286, _operation->Execute(_record, 28600).Position);
+		ASSERT_EQ(288, _operation->Execute(_record, 28800).Position);
+		ASSERT_EQ(289, _operation->Execute(_record, 28900).Position);
+		ASSERT_EQ(301, _operation->Execute(_record, 30100).Position);
+		ASSERT_EQ(312, _operation->Execute(_record, 31200).Position);
+		ASSERT_EQ(313, _operation->Execute(_record, 31300).Position);
+		ASSERT_EQ(315, _operation->Execute(_record, 31500).Position);
+		ASSERT_EQ(316, _operation->Execute(_record, 31600).Position);
+		ASSERT_EQ(327, _operation->Execute(_record, 32700).Position);
+		ASSERT_EQ(328, _operation->Execute(_record, 32800).Position);
+		ASSERT_EQ(330, _operation->Execute(_record, 33000).Position);
+		ASSERT_EQ(331, _operation->Execute(_record, 33100).Position);
+		ASSERT_EQ(342, _operation->Execute(_record, 34200).Position);
+		ASSERT_EQ(343, _operation->Execute(_record, 34300).Position);
+		ASSERT_EQ(345, _operation->Execute(_record, 34500).Position);
+		ASSERT_EQ(346, _operation->Execute(_record, 34600).Position);
+		ASSERT_EQ(352, _operation->Execute(_record, 35200).Position);
+		ASSERT_EQ(353, _operation->Execute(_record, 35300).Position);
+		ASSERT_EQ(0, _operation->Execute(_record, 36000).Position);
+		ASSERT_EQ(1, _operation->Execute(_record, 36100).Position);
+		ASSERT_EQ(12, _operation->Execute(_record, 37200).Position);
+		ASSERT_EQ(13, _operation->Execute(_record, 37300).Position);
+		ASSERT_EQ(15, _operation->Execute(_record, 37500).Position);
+		ASSERT_EQ(16, _operation->Execute(_record, 37600).Position);
+		ASSERT_EQ(18, _operation->Execute(_record, 37800).Position);
+		ASSERT_EQ(19, _operation->Execute(_record, 37900).Position);
+		ASSERT_EQ(30, _operation->Execute(_record, 39000).Position);
+		ASSERT_EQ(31, _operation->Execute(_record, 39100).Position);
+		ASSERT_EQ(33, _operation->Execute(_record, 39300).Position);
+		ASSERT_EQ(34, _operation->Execute(_record, 39400).Position);
+		ASSERT_EQ(45, _operation->Execute(_record, 40500).Position);
+		ASSERT_EQ(46, _operation->Execute(_record, 40600).Position);
+		ASSERT_EQ(48, _operation->Execute(_record, 40800).Position);
+		ASSERT_EQ(49, _operation->Execute(_record, 40900).Position);
+		ASSERT_EQ(59, _operation->Execute(_record, 41900).Position);
+		ASSERT_EQ(60, _operation->Execute(_record, 42000).Position);
 
 		//too much time without a pulse
-		ASSERT_EQ(false, _operation->Execute<ReluctorResult>(_record, 100000).Synced);
+		ASSERT_EQ(false, _operation->Execute(_record, 100000).Synced);
 	}
 
 	TEST_F(Operation_ReluctorGM24xTests, ShortGlitchIsRemovedWithoutChangingPosition)
@@ -338,7 +338,7 @@ namespace UnitTests
 		_record->Last = 12;
 
 		const ReluctorResult result =
-			_operation->Execute<ReluctorResult>(_record, 7500);
+			_operation->Execute(_record, 7500);
 
 		ASSERT_TRUE(result.Synced);
 		ASSERT_FLOAT_EQ(75.0F, result.Position);

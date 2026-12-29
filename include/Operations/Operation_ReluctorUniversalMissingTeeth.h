@@ -1,42 +1,30 @@
-#include "Operations/Operation.h"
+#include "Operations/Binding.h"
 #include "Record.h"
 #include "ReluctorResult.h"
-#include "Interpolation.h"
-#include "Config.h"
 
 #ifndef OPERATION_RELUCTORUNIVERSALMISSINGTEETH_H
 #define OPERATION_RELUCTORUNIVERSALMISSINGTEETH_H
 namespace ReluctorOperations
 {
-	struct Operation_ReluctorUniversalMissingTeethConfig
-	{
-		size_t Size() const
-		{
-			size_t s = sizeof(position_t);
-			OperationArchitecture::Config::AlignAndAddSize<position_t>(s);
-			OperationArchitecture::Config::AlignAndAddSize<uint8_t>(s);
-			OperationArchitecture::Config::AlignAndAddSize<uint8_t>(s);
-			return s;
-		}
+    struct Operation_ReluctorUniversalMissingTeethConfig
+    {
+        position_t FirstToothPosition;
+        position_t ToothWidth;
+        uint8_t NumberOfTeeth;
+        uint8_t NumberOfTeethMissing;
+        uint16_t Reserved;
+        bool Valid(size_t bytes) const
+        {
+            return bytes == sizeof(*this) && NumberOfTeeth > NumberOfTeethMissing + 1;
+        }
+    };
 
-		position_t FirstToothPosition;
-		position_t ToothWidth;
-		uint8_t NumberOfTeeth;
-		uint8_t NumberOfTeethMissing;
-		uint16_t Reserved;
-	};
-
-	class Operation_ReluctorUniversalMissingTeeth : public OperationArchitecture::Operation<ReluctorResult, EmbeddedIOOperations::Record<bool>*, EmbeddedIOServices::tick_t>
-	{
-	protected:
-		const Operation_ReluctorUniversalMissingTeethConfig * const _config;
-		EmbeddedIOOperations::frameindex_t _lastFirstTooth = 0;
-	public:		
-        Operation_ReluctorUniversalMissingTeeth(const Operation_ReluctorUniversalMissingTeethConfig * const config);
-
-		ReluctorResult Execute(EmbeddedIOOperations::Record<bool> *, EmbeddedIOServices::tick_t) override;
-
-		static OperationArchitecture::AbstractOperation *Create(const void *config, size_t &sizeOut);
-	};
+    class Operation_ReluctorUniversalMissingTeeth : public OperationArchitecture::ConfiguredOperation<Operation_ReluctorUniversalMissingTeethConfig>
+    {
+    private:
+        EmbeddedIOOperations::frameindex_t _lastFirstTooth = 0;
+    public:
+        ReluctorResult Execute(EmbeddedIOOperations::Record<bool> *, EmbeddedIOServices::tick_t);
+    };
 }
 #endif

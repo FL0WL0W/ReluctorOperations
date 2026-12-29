@@ -1,30 +1,29 @@
-#include "Operations/Operation.h"
+#include "Operations/Binding.h"
 #include "Record.h"
 #include "ReluctorResult.h"
-#include "Interpolation.h"
 
 #ifndef OPERATION_RELUCTORUNIVERSAL1X_H
 #define OPERATION_RELUCTORUNIVERSAL1X_H
 namespace ReluctorOperations
 {
-	enum Operation_ReluctorUniversal1xMode : uint8_t {
-		BothEdges = 0,
-		RisingEdge = 1,
-		FallingEdge = 2
-	};
+    enum Operation_ReluctorUniversal1xMode : uint8_t {
+        BothEdges = 0,
+        RisingEdge = 1,
+        FallingEdge = 2
+    };
 
-	class Operation_ReluctorUniversal1x : public OperationArchitecture::Operation<ReluctorResult, EmbeddedIOOperations::Record<bool>*, EmbeddedIOServices::tick_t>
-	{
-	protected:
-		const Operation_ReluctorUniversal1xMode _mode;
-		const position_t _risingPosition;
-		const position_t _fallingPosition;
-	public:		
-        Operation_ReluctorUniversal1x(const Operation_ReluctorUniversal1xMode mode, const position_t risingPosition, const position_t fallingPosition);
+    struct Operation_ReluctorUniversal1xConfig
+    {
+        Operation_ReluctorUniversal1xMode Mode;
+        float First;
+        // BothEdges has one more trailing float for the falling position.
+        bool Valid(size_t bytes) const { return Mode <= FallingEdge && bytes == (Mode == BothEdges ? 12 : 8); }
+    };
 
-		ReluctorResult Execute(EmbeddedIOOperations::Record<bool> *, EmbeddedIOServices::tick_t) override;
-
-		static OperationArchitecture::AbstractOperation *Create(const void *config, size_t &sizeOut);
-	};
+    class Operation_ReluctorUniversal1x : public OperationArchitecture::ConfiguredOperation<Operation_ReluctorUniversal1xConfig>
+    {
+    public:
+        ReluctorResult Execute(EmbeddedIOOperations::Record<bool> *, EmbeddedIOServices::tick_t);
+    };
 }
 #endif

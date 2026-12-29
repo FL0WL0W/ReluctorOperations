@@ -12,27 +12,27 @@ namespace UnitTests
 	class Operation_ReluctorUniversalMissingTeethTests : public Test
 	{
 		protected:
-		AbstractOperation *_60_2operation;
-		Operation_ReluctorUniversalMissingTeethConfig *_60_2config;
+		Instance<Operation_ReluctorUniversalMissingTeeth> *_60_2operation;
+		Operation_ReluctorUniversalMissingTeeth::Config *_60_2config;
 		Record<bool> *_60_2record;
-		AbstractOperation *_36_1operation;
-		Operation_ReluctorUniversalMissingTeethConfig *_36_1config;
+		Instance<Operation_ReluctorUniversalMissingTeeth> *_36_1operation;
+		Operation_ReluctorUniversalMissingTeeth::Config *_36_1config;
 		Record<bool> *_36_1record;
-		AbstractOperation *_8_1operation;
-		Operation_ReluctorUniversalMissingTeethConfig *_8_1config;
+		Instance<Operation_ReluctorUniversalMissingTeeth> *_8_1operation;
+		Operation_ReluctorUniversalMissingTeeth::Config *_8_1config;
 		Record<bool> *_8_1record;
-		AbstractOperation *_6_0operation;
-		Operation_ReluctorUniversalMissingTeethConfig *_6_0config;
+		Instance<Operation_ReluctorUniversalMissingTeeth> *_6_0operation;
+		Operation_ReluctorUniversalMissingTeeth::Config *_6_0config;
 		Record<bool> *_6_0record;
 
-		Operation_ReluctorUniversalMissingTeethTests() 
-		{			
-			_60_2config = reinterpret_cast<Operation_ReluctorUniversalMissingTeethConfig *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeethConfig)));
+		Operation_ReluctorUniversalMissingTeethTests()
+		{
+			_60_2config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
 			_60_2config->FirstToothPosition = 1;
 			_60_2config->ToothWidth = 3;
 			_60_2config->NumberOfTeeth = 60;
 			_60_2config->NumberOfTeethMissing = 2;
-			_60_2operation = new Operation_ReluctorUniversalMissingTeeth(_60_2config);
+			_60_2operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_60_2config);
 
 			_60_2record = new Record<bool>();
 			_60_2record->TicksPerSecond = 5000;
@@ -639,12 +639,12 @@ namespace UnitTests
 			_60_2record->Frames[84].Tick = 8900;
 			_60_2record->Last = 84;
 
-			_36_1config = reinterpret_cast<Operation_ReluctorUniversalMissingTeethConfig *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeethConfig)));
+			_36_1config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
 			_36_1config->FirstToothPosition = 1;
 			_36_1config->ToothWidth = 0;
 			_36_1config->NumberOfTeeth = 36;
 			_36_1config->NumberOfTeethMissing = 1;
-			_36_1operation = new Operation_ReluctorUniversalMissingTeeth(_36_1config);
+			_36_1operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_36_1config);
 
 			_36_1record = new Record<bool>();
 			_36_1record->TicksPerSecond = 5000;
@@ -981,12 +981,12 @@ namespace UnitTests
 			_36_1record->Frames[109].Tick = 11100;
 			_36_1record->Last = 84;
 
-			_6_0config = reinterpret_cast<Operation_ReluctorUniversalMissingTeethConfig *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeethConfig)));
+			_6_0config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
 			_6_0config->FirstToothPosition = 1;
 			_6_0config->ToothWidth = 0;
 			_6_0config->NumberOfTeeth = 6;
 			_6_0config->NumberOfTeethMissing = 0;
-			_6_0operation = new Operation_ReluctorUniversalMissingTeeth(_6_0config);
+			_6_0operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_6_0config);
 
 			_6_0record = new Record<bool>();
 			_6_0record->TicksPerSecond = 5000;
@@ -1083,12 +1083,12 @@ namespace UnitTests
 			_6_0record->Frames[29].Tick = 2700;
 			_6_0record->Last = 29;
 
-			_8_1config = reinterpret_cast<Operation_ReluctorUniversalMissingTeethConfig *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeethConfig)));
+			_8_1config = reinterpret_cast<Operation_ReluctorUniversalMissingTeeth::Config *>(malloc(sizeof(Operation_ReluctorUniversalMissingTeeth::Config)));
 			_8_1config->FirstToothPosition = 1;
 			_8_1config->ToothWidth = 0;
 			_8_1config->NumberOfTeeth = 8;
 			_8_1config->NumberOfTeethMissing = 1;
-			_8_1operation = new Operation_ReluctorUniversalMissingTeeth(_6_0config);
+			_8_1operation = new Instance<Operation_ReluctorUniversalMissingTeeth>(_6_0config);
 
 			_8_1record = new Record<bool>();
 			_8_1record->TicksPerSecond = 5000;
@@ -1190,64 +1190,64 @@ namespace UnitTests
 	TEST_F(Operation_ReluctorUniversalMissingTeethTests, DegreeIsCorrectForCorrectTick)
 	{
 		//not enough pulses to sync
-		ASSERT_EQ(false, _60_2operation->Execute<ReluctorResult>(_60_2record, 0).Synced);
-		ASSERT_EQ(false, _60_2operation->Execute<ReluctorResult>(_60_2record, 10).Synced);
-		ASSERT_EQ(false, _60_2operation->Execute<ReluctorResult>(_60_2record, 100).Synced);
+		ASSERT_EQ(false, _60_2operation->Execute(_60_2record, 0).Synced);
+		ASSERT_EQ(false, _60_2operation->Execute(_60_2record, 10).Synced);
+		ASSERT_EQ(false, _60_2operation->Execute(_60_2record, 100).Synced);
 		//synced
-		ASSERT_EQ(true, _60_2operation->Execute<ReluctorResult>(_60_2record, 200).Synced);
-		ASSERT_EQ(334, _60_2operation->Execute<ReluctorResult>(_60_2record, 200).Position);
-		ASSERT_EQ(1, _60_2operation->Execute<ReluctorResult>(_60_2record, 1100).Position);
-		ASSERT_EQ(150, _60_2operation->Execute<ReluctorResult>(_60_2record, 1100).PositionDot);
-		ASSERT_EQ(2.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 1150).Position);
-		ASSERT_EQ(4, _60_2operation->Execute<ReluctorResult>(_60_2record, 1200).Position);
-		ASSERT_EQ(5.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 1250).Position);
-		ASSERT_EQ(7, _60_2operation->Execute<ReluctorResult>(_60_2record, 1300).Position);
-		ASSERT_EQ(8.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 1350).Position);
-		ASSERT_EQ(10, _60_2operation->Execute<ReluctorResult>(_60_2record, 1400).Position);
-		ASSERT_EQ(41.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 2450).Position);
-		ASSERT_EQ(71.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 3450).Position);
-		ASSERT_EQ(101.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 4450).Position);
-		ASSERT_EQ(131.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 5450).Position);
-		ASSERT_EQ(161.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 6450).Position);
-		ASSERT_EQ(191.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 7450).Position);
-		ASSERT_EQ(221.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 8450).Position);
-		ASSERT_EQ(251.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 9450).Position);
-		ASSERT_EQ(281.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 10450).Position);
-		ASSERT_EQ(311.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 11450).Position);
-		ASSERT_EQ(341.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 12450).Position);
-		ASSERT_EQ(11.5, _60_2operation->Execute<ReluctorResult>(_60_2record, 13450).Position);
+		ASSERT_EQ(true, _60_2operation->Execute(_60_2record, 200).Synced);
+		ASSERT_EQ(334, _60_2operation->Execute(_60_2record, 200).Position);
+		ASSERT_EQ(1, _60_2operation->Execute(_60_2record, 1100).Position);
+		ASSERT_EQ(150, _60_2operation->Execute(_60_2record, 1100).PositionDot);
+		ASSERT_EQ(2.5, _60_2operation->Execute(_60_2record, 1150).Position);
+		ASSERT_EQ(4, _60_2operation->Execute(_60_2record, 1200).Position);
+		ASSERT_EQ(5.5, _60_2operation->Execute(_60_2record, 1250).Position);
+		ASSERT_EQ(7, _60_2operation->Execute(_60_2record, 1300).Position);
+		ASSERT_EQ(8.5, _60_2operation->Execute(_60_2record, 1350).Position);
+		ASSERT_EQ(10, _60_2operation->Execute(_60_2record, 1400).Position);
+		ASSERT_EQ(41.5, _60_2operation->Execute(_60_2record, 2450).Position);
+		ASSERT_EQ(71.5, _60_2operation->Execute(_60_2record, 3450).Position);
+		ASSERT_EQ(101.5, _60_2operation->Execute(_60_2record, 4450).Position);
+		ASSERT_EQ(131.5, _60_2operation->Execute(_60_2record, 5450).Position);
+		ASSERT_EQ(161.5, _60_2operation->Execute(_60_2record, 6450).Position);
+		ASSERT_EQ(191.5, _60_2operation->Execute(_60_2record, 7450).Position);
+		ASSERT_EQ(221.5, _60_2operation->Execute(_60_2record, 8450).Position);
+		ASSERT_EQ(251.5, _60_2operation->Execute(_60_2record, 9450).Position);
+		ASSERT_EQ(281.5, _60_2operation->Execute(_60_2record, 10450).Position);
+		ASSERT_EQ(311.5, _60_2operation->Execute(_60_2record, 11450).Position);
+		ASSERT_EQ(341.5, _60_2operation->Execute(_60_2record, 12450).Position);
+		ASSERT_EQ(11.5, _60_2operation->Execute(_60_2record, 13450).Position);
 
 		//not enough pulses to sync
-		ASSERT_EQ(false, _36_1operation->Execute<ReluctorResult>(_36_1record, 0).Synced);
-		ASSERT_EQ(false, _36_1operation->Execute<ReluctorResult>(_36_1record, 10).Synced);
-		ASSERT_EQ(false, _36_1operation->Execute<ReluctorResult>(_36_1record, 100).Synced);
-		ASSERT_EQ(false, _36_1operation->Execute<ReluctorResult>(_36_1record, 200).Synced);
-		ASSERT_EQ(false, _36_1operation->Execute<ReluctorResult>(_36_1record, 7000).Synced);
+		ASSERT_EQ(false, _36_1operation->Execute(_36_1record, 0).Synced);
+		ASSERT_EQ(false, _36_1operation->Execute(_36_1record, 10).Synced);
+		ASSERT_EQ(false, _36_1operation->Execute(_36_1record, 100).Synced);
+		ASSERT_EQ(false, _36_1operation->Execute(_36_1record, 200).Synced);
+		ASSERT_EQ(false, _36_1operation->Execute(_36_1record, 7000).Synced);
 		//synced
-		ASSERT_EQ(true, _36_1operation->Execute<ReluctorResult>(_36_1record, 7100).Synced);
-		ASSERT_EQ(301, _36_1operation->Execute<ReluctorResult>(_36_1record, 7100).Position);
-		ASSERT_EQ(351, _36_1operation->Execute<ReluctorResult>(_36_1record, 8100).Position);
-		ASSERT_EQ(1, _36_1operation->Execute<ReluctorResult>(_36_1record, 8300).Position);
-		ASSERT_EQ(250, _36_1operation->Execute<ReluctorResult>(_36_1record, 8300).PositionDot);
-		ASSERT_EQ(6, _36_1operation->Execute<ReluctorResult>(_36_1record, 8400).Position);
-		ASSERT_EQ(8.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 8450).Position);
-		ASSERT_EQ(11, _36_1operation->Execute<ReluctorResult>(_36_1record, 8500).Position);
-		ASSERT_EQ(13.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 8550).Position);
-		ASSERT_EQ(63.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 9550).Position);
-		ASSERT_EQ(113.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 10550).Position);
-		ASSERT_EQ(163.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 11550).Position);
-		ASSERT_EQ(213.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 12550).Position);
-		ASSERT_EQ(263.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 13550).Position);
-		ASSERT_EQ(313.5, _36_1operation->Execute<ReluctorResult>(_36_1record, 14550).Position);
+		ASSERT_EQ(true, _36_1operation->Execute(_36_1record, 7100).Synced);
+		ASSERT_EQ(301, _36_1operation->Execute(_36_1record, 7100).Position);
+		ASSERT_EQ(351, _36_1operation->Execute(_36_1record, 8100).Position);
+		ASSERT_EQ(1, _36_1operation->Execute(_36_1record, 8300).Position);
+		ASSERT_EQ(250, _36_1operation->Execute(_36_1record, 8300).PositionDot);
+		ASSERT_EQ(6, _36_1operation->Execute(_36_1record, 8400).Position);
+		ASSERT_EQ(8.5, _36_1operation->Execute(_36_1record, 8450).Position);
+		ASSERT_EQ(11, _36_1operation->Execute(_36_1record, 8500).Position);
+		ASSERT_EQ(13.5, _36_1operation->Execute(_36_1record, 8550).Position);
+		ASSERT_EQ(63.5, _36_1operation->Execute(_36_1record, 9550).Position);
+		ASSERT_EQ(113.5, _36_1operation->Execute(_36_1record, 10550).Position);
+		ASSERT_EQ(163.5, _36_1operation->Execute(_36_1record, 11550).Position);
+		ASSERT_EQ(213.5, _36_1operation->Execute(_36_1record, 12550).Position);
+		ASSERT_EQ(263.5, _36_1operation->Execute(_36_1record, 13550).Position);
+		ASSERT_EQ(313.5, _36_1operation->Execute(_36_1record, 14550).Position);
 
-		ASSERT_EQ(false, _6_0operation->Execute<ReluctorResult>(_6_0record, 1000).Synced);
-		ASSERT_EQ(true, _6_0operation->Execute<ReluctorResult>(_6_0record, 1100).Synced);
-		ASSERT_EQ(1, _6_0operation->Execute<ReluctorResult>(_6_0record, 1100).Position);
-		ASSERT_EQ(1500, _6_0operation->Execute<ReluctorResult>(_6_0record, 1100).PositionDot);
-		ASSERT_EQ(16, _6_0operation->Execute<ReluctorResult>(_6_0record, 1150).Position);
-		ASSERT_EQ(31, _6_0operation->Execute<ReluctorResult>(_6_0record, 1200).Position);
-		ASSERT_EQ(46, _6_0operation->Execute<ReluctorResult>(_6_0record, 1250).Position);
-		ASSERT_EQ(346, _6_0operation->Execute<ReluctorResult>(_6_0record, 2250).Position);
-		ASSERT_EQ(106, _6_0operation->Execute<ReluctorResult>(_6_0record, 2650).Position);
+		ASSERT_EQ(false, _6_0operation->Execute(_6_0record, 1000).Synced);
+		ASSERT_EQ(true, _6_0operation->Execute(_6_0record, 1100).Synced);
+		ASSERT_EQ(1, _6_0operation->Execute(_6_0record, 1100).Position);
+		ASSERT_EQ(1500, _6_0operation->Execute(_6_0record, 1100).PositionDot);
+		ASSERT_EQ(16, _6_0operation->Execute(_6_0record, 1150).Position);
+		ASSERT_EQ(31, _6_0operation->Execute(_6_0record, 1200).Position);
+		ASSERT_EQ(46, _6_0operation->Execute(_6_0record, 1250).Position);
+		ASSERT_EQ(346, _6_0operation->Execute(_6_0record, 2250).Position);
+		ASSERT_EQ(106, _6_0operation->Execute(_6_0record, 2650).Position);
 	}
 }
