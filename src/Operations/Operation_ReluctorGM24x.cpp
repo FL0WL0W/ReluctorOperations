@@ -1,6 +1,6 @@
 #include "Operations/Operation_ReluctorGM24x.h"
 #include <algorithm>
-#include <vector>
+#include <array>
 
 using namespace EmbeddedIOServices;
 using namespace OperationArchitecture;
@@ -15,54 +15,52 @@ namespace ReluctorOperations
 		alignas(4) ReluctorResult ret;
 		ret.CalculatedTick = tick;
 		ret.Synced = false;
-		frameindex_t lastMinus[48];
-		lastMinus[0] = record->Last;
-		if(!record->Frames[lastMinus[0]].Valid)
+		const auto previous = [length = record->Length](frameindex_t index) -> frameindex_t {
+			return index ? index - 1 : length - 1;
+		};
+		const frameindex_t startingLast = record->Last;
+		frameindex_t index = startingLast;
+		if(!record->Frames[index].Valid)
 		{
 			return ret;
 		}
-		const frameindex_t startingLast = lastMinus[0];
-		while(ITimerService::TickLessThanTick(ret.CalculatedTick, record->Frames[lastMinus[0]].Tick))
+		while(ITimerService::TickLessThanTick(ret.CalculatedTick, record->Frames[index].Tick))
 		{
-			lastMinus[0] = Record<bool>::Subtract(lastMinus[0], 1, record->Length);
-			if(!record->Frames[lastMinus[0]].Valid)
-			{
-				return ret;
-			}
-			if(startingLast == lastMinus[0])
+			index = previous(index);
+			if(index == startingLast || !record->Frames[index].Valid)
 			{
 				return ret;
 			}
 		}
 		//always reference on falling edges
-		if(record->Frames[lastMinus[0]].State)
+		if(record->Frames[index].State)
 		{
-			lastMinus[0] = Record<bool>::Subtract(lastMinus[0], 1, record->Length);
+			index = previous(index);
 		}
 
-		for(uint8_t i = 1; i < (sizeof(lastMinus) / sizeof(lastMinus[0])); i++)
+		// Walk at most one revolution, newest to oldest.
+		constexpr uint8_t maxFrames = 48;
+		const tick_t lastFallingTick = record->Frames[index].Tick;
+		tick_t newerTick = lastFallingTick;
+		tick_t deltas[maxFrames - 1];
+		uint8_t validCount = 1;
+		for(; validCount < maxFrames; ++validCount)
 		{
-			lastMinus[i] = Record<bool>::Subtract(lastMinus[0], i, record->Length);
+			index = previous(index);
+			if(index == startingLast || !record->Frames[index].Valid)
+				break;
+			const tick_t olderTick = record->Frames[index].Tick;
+			deltas[validCount - 1] = newerTick - olderTick;
+			newerTick = olderTick;
 		}
-		uint8_t validCount = 0;
-		for(validCount = 1; validCount < (sizeof(lastMinus) / sizeof(lastMinus[0])) && record->Frames[lastMinus[validCount]].Valid && lastMinus[validCount] != startingLast; validCount++) ;
 		const uint8_t requiredValidCount = 13;
 		if(validCount < requiredValidCount)
 		{
 			return ret;
 		}
 
-		tick_t deltas[validCount];
-		for(uint8_t i = 0; i < validCount-1; i++)
-		{
-			deltas[i] = record->Frames[lastMinus[i]].Tick - record->Frames[lastMinus[i + 1]].Tick;
-		}
-
-		std::vector<tick_t> deltasSorted = std::vector<tick_t>(12);
-		for(uint8_t i = 0; i < 12; i++)
-		{
-			deltasSorted[i] = deltas[i];
-		}
+		std::array<tick_t, 12> deltasSorted;
+		std::copy_n(deltas, deltasSorted.size(), deltasSorted.begin());
 		std::sort(deltasSorted.begin(), deltasSorted.end());
 		
 		const tick_t median15 = deltasSorted[3] + deltasSorted[9];
@@ -70,7 +68,7 @@ namespace ReluctorOperations
 		// Consider synchronization lost after two expected 15-degree
 		// periods without reaching the most recent falling edge.
 		const tick_t ticksSinceLastFalling =
-			ret.CalculatedTick - record->Frames[lastMinus[0]].Tick;
+			ret.CalculatedTick - lastFallingTick;
 		if(ticksSinceLastFalling > (median15 * 2))
 			return ret;
 
@@ -97,7 +95,7 @@ namespace ReluctorOperations
 				return ret;
 		}
 
-		// Bits 0 through 5 contain the five pulse lengths, ordered from
+		// Bits 0 through 5 contain the six pulse lengths, ordered from
 		// newest to oldest. Each valid signature maps directly to an angle.
 		uint16_t baseDegree;
 		switch(pulseSignature & 0b111111U)
@@ -138,7 +136,7 @@ namespace ReluctorOperations
 		}
 
 		ret.PositionDot = static_cast<float>(deltaDegrees) / delta;
-		ret.Position = baseDegree + ((ret.CalculatedTick - record->Frames[lastMinus[0]].Tick) * ret.PositionDot);
+		ret.Position = baseDegree + (ticksSinceLastFalling * ret.PositionDot);
 		while(ret.Position > 360)
 			ret.Position -= 360;
 		ret.PositionDot *= record->TicksPerSecond;

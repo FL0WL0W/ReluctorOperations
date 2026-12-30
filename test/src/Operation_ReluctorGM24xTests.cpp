@@ -201,6 +201,13 @@ namespace UnitTests
 			_record->Frames[58].Tick = 43500;
 			_record->Last = 58;
 		}
+
+		~Operation_ReluctorGM24xTests() override
+		{
+			std::free(_record->Frames);
+			delete _record;
+			delete _operation;
+		}
 	};
 
 	TEST_F(Operation_ReluctorGM24xTests, DegreeIsCorrectForCorrectTick)
@@ -317,6 +324,30 @@ namespace UnitTests
 
 		//too much time without a pulse
 		ASSERT_EQ(false, _operation->Execute(_record, 100000).Synced);
+	}
+
+	TEST_F(Operation_ReluctorGM24xTests, SixPulsesAcrossRecordAndTickWrap)
+	{
+		Frame<bool> frames[13];
+		Record<bool> wrapped;
+		wrapped.Frames = frames;
+		wrapped.Length = 13;
+		wrapped.Last = 0;
+		wrapped.TicksPerSecond = _record->TicksPerSecond;
+		for (frameindex_t i = 0; i < wrapped.Length; ++i)
+		{
+			auto &frame = frames[(i + 1) % wrapped.Length];
+			frame = _record->Frames[i];
+			frame.Tick -= 9000U;
+		}
+
+		const auto result = _operation->Execute(&wrapped, 100);
+		ASSERT_TRUE(result.Synced);
+		EXPECT_FLOAT_EQ(91.0F, result.Position);
+		EXPECT_FLOAT_EQ(50.0F, result.PositionDot);
+
+		frames[1].Valid = false;
+		EXPECT_FALSE(_operation->Execute(&wrapped, 100).Synced);
 	}
 
 	TEST_F(Operation_ReluctorGM24xTests, ShortGlitchIsRemovedWithoutChangingPosition)
