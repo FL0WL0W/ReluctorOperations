@@ -12,7 +12,7 @@ namespace ReluctorOperations
 {
 	ReluctorResult Operation_ReluctorGM24x::Execute(Record<bool> *record, tick_t tick)
 	{
-		ReluctorResult ret;
+		alignas(4) ReluctorResult ret;
 		ret.CalculatedTick = tick;
 		ret.Synced = false;
 		frameindex_t lastMinus[48];

@@ -15,7 +15,7 @@ namespace ReluctorOperations
         const float rising = mode == FallingEdge ? 0 : config.First;
         const float falling = mode == BothEdges ? *reinterpret_cast<const float *>(&config + 1)
                                                 : mode == FallingEdge ? config.First : 0;
-        ReluctorResult ret;
+        alignas(4) ReluctorResult ret;
 		ret.CalculatedTick = tick;
 		ret.Synced = false;
 		frameindex_t last = record->Last;

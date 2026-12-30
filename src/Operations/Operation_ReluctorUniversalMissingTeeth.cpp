@@ -17,7 +17,7 @@ namespace ReluctorOperations
 		const uint8_t numberOfTeethMissing = config.NumberOfTeethMissing;
 		const frameindex_t edgesPerRevolution = (numberOfTeeth - numberOfTeethMissing) * 2;
 
-		ReluctorResult ret;
+		alignas(4) ReluctorResult ret;
 		ret.CalculatedTick = tick;
 		ret.Synced = false;
 		frameindex_t last = record->Last;

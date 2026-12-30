@@ -9,6 +9,8 @@ namespace ReluctorOperations
     typedef float positiondot_t;
     typedef float rpm_t;
 
+    // Keep the complete value inline in Variable. Align individual instances to four bytes.
+#pragma pack(push, 1)
     struct ReluctorResult
     {
         position_t Position = 0;
@@ -23,5 +25,7 @@ namespace ReluctorOperations
 			return PositionDot / 6;
 		}
     };
+#pragma pack(pop)
+    static_assert(sizeof(ReluctorResult) == 13);
 }
 #endif
