@@ -16,13 +16,16 @@ namespace ReluctorOperations
     {
         Operation_ReluctorUniversal1xMode Mode;
         float First;
+
         // BothEdges has one more trailing float for the falling position.
-        bool Valid(size_t bytes) const { return Mode <= FallingEdge && bytes == (Mode == BothEdges ? 12 : 8); }
+        bool Validate(size_t size) const { return Mode <= FallingEdge && size == (Mode == BothEdges ? 12 : 8); }
     };
 
-    class Operation_ReluctorUniversal1x : public OperationArchitecture::ConfiguredOperation<Operation_ReluctorUniversal1xConfig>
+    class Operation_ReluctorUniversal1x
     {
     public:
+        const Operation_ReluctorUniversal1xConfig &_config;
+
         ReluctorResult Execute(EmbeddedIOOperations::Record<bool> *, EmbeddedIOServices::tick_t);
     };
 }

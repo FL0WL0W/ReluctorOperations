@@ -13,14 +13,20 @@ namespace ReluctorOperations
         uint8_t NumberOfTeeth;
         uint8_t NumberOfTeethMissing;
         uint16_t Reserved;
-        bool Valid(size_t bytes) const
+
+        bool Validate(size_t size) const
         {
-            return bytes == sizeof(*this) && NumberOfTeeth > NumberOfTeethMissing + 1;
+            return size == sizeof(*this) && NumberOfTeeth > NumberOfTeethMissing + 1;
         }
     };
 
-    class Operation_ReluctorUniversalMissingTeeth : public OperationArchitecture::ConfiguredOperation<Operation_ReluctorUniversalMissingTeethConfig>
+    class Operation_ReluctorUniversalMissingTeeth
     {
+    public:
+        const Operation_ReluctorUniversalMissingTeethConfig &_config;
+
+        explicit Operation_ReluctorUniversalMissingTeeth(const Operation_ReluctorUniversalMissingTeethConfig &config) : _config(config) { }
+
     private:
         EmbeddedIOOperations::frameindex_t _lastFirstTooth = 0;
     public:

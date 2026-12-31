@@ -10,11 +10,10 @@ namespace ReluctorOperations
 
 	ReluctorResult Operation_ReluctorUniversalMissingTeeth::Execute(Record<bool> *record, tick_t tick)
 	{
-		const auto &config = Configuration();
-		const position_t firstToothPosition = config.FirstToothPosition;
-		const position_t toothWidth = config.ToothWidth;
-		const uint8_t numberOfTeeth = config.NumberOfTeeth;
-		const uint8_t numberOfTeethMissing = config.NumberOfTeethMissing;
+		const position_t firstToothPosition = _config.FirstToothPosition;
+		const position_t toothWidth = _config.ToothWidth;
+		const uint8_t numberOfTeeth = _config.NumberOfTeeth;
+		const uint8_t numberOfTeethMissing = _config.NumberOfTeethMissing;
 		const frameindex_t edgesPerRevolution = (numberOfTeeth - numberOfTeethMissing) * 2;
 
 		alignas(4) ReluctorResult ret;

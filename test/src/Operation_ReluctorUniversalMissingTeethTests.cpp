@@ -14,7 +14,7 @@ namespace UnitTests
 		protected:
 		struct Wheel
 		{
-			const Operation_ReluctorUniversalMissingTeeth::Config Config;
+			const Operation_ReluctorUniversalMissingTeethConfig Config;
 			Instance<Operation_ReluctorUniversalMissingTeeth> Operation{&Config};
 			RecordBuffer<bool> Buffer;
 
